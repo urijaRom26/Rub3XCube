@@ -1,4 +1,4 @@
-use bevy::prelude::*;
+use bevy::{prelude::*, time::TimerMode::Repeating};
 
 
 fn main() {
@@ -13,13 +13,10 @@ pub struct HelloPlugin;
 
 impl Plugin for HelloPlugin {
     fn build(&self, app: &mut App) {
+        app.insert_resource(GreetTimer(Timer::from_seconds(2.0, Repeating)));
         app.add_systems(Startup, add_people);
-        app.add_systems(Update, (hello_world, (change_names, greet_people).chain()));
+        app.add_systems(Update, (change_names, greet_people).chain());
     }
-}
-
-fn hello_world() {
-    println!("hello world");
 }
 
 
@@ -30,6 +27,8 @@ struct Name(String);
 #[derive(Component)]
 struct Person;
 
+#[derive(Resource)]
+struct GreetTimer(Timer);
 
 fn add_people(
     mut commands: Commands
@@ -40,12 +39,12 @@ fn add_people(
     commands.spawn((Person, Name("Urija Rom".to_string())));
 }
 
-fn greet_people(
-    query: Query<&Name, With<Person>>
-)
+fn greet_people(time: Res<Time>, mut timer: ResMut<GreetTimer>, query: Query<&Name, With<Person>>)
 {
-    for name in &query {
-        println!("hello {}!", name.0);
+    if timer.0.tick(time.delta()).just_finished() {
+        for name in &query {
+            println!("Hello {}!", name.0);
+        }
     }
 }
 
