@@ -11,19 +11,29 @@ fn setup(
     mut commands: Commands,
     mut asset: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
-//    world: &mut World,
 )
 {
     //Spawn the camera
    commands.spawn((
     Camera3d::default(),
-    Transform::from_xyz(0.0, 0.0, 5.0).looking_at(Vec3::ZERO, Vec3::Y)
+    Transform::from_xyz(3.0, 3.0, 5.0).looking_at(Vec3::ZERO, Vec3::Y)
    ));
    //Display text
- /*   world.spawn((
+    commands.spawn((
         Text::new("Cube"),
         TextLayout::justify(Justify::Center)
-    )); */
+    )); 
+    //Spawn a light
+    commands.spawn(
+        (
+            PointLight {
+                intensity: 1500.0,
+                color: Color::srgb(255.0, 0.0, 0.0),
+                ..Default::default()
+            },
+            Transform::from_xyz(0.0, 0.0, 10.0)
+        )
+    );
     //Spawn a cube
     commands.spawn((
         Mesh3d(asset.add(Cuboid::default())),
