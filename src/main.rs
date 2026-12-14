@@ -27,18 +27,20 @@ fn setup(
     commands.spawn(
         (
             PointLight {
-                intensity: 1500.0,
-                color: Color::srgb(255.0, 0.0, 0.0),
+                intensity: 3000.0,
+                range: 100.0,
+                radius: 0.5,
+                color: Color::srgb(1.0, 1.0, 0.0),
                 ..Default::default()
             },
-            Transform::from_xyz(0.0, 0.0, 10.0)
+            Transform::from_xyz(0.0, 0.0, 3.0)
         )
     );
     //Spawn a cube
     commands.spawn((
         Mesh3d(asset.add(Cuboid::default())),
         MeshMaterial3d(materials.add(StandardMaterial {
-            base_color: Color::srgb(255.0, 0.0, 0.0),
+            base_color: Color::srgb(1.0, 0.0, 0.0),
             ..Default::default()
         })),
         Transform::from_xyz(0.0, 0.0, 0.0),
