@@ -1,8 +1,10 @@
 use bevy::prelude::*;
 
+mod hello;
+
 fn main() {
     App::new()
-        .add_plugins(DefaultPlugins)
+        .add_plugins((DefaultPlugins, hello::HelloPlugin))
         .add_systems(Startup, setup)
         .run();
 }
