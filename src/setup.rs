@@ -28,8 +28,8 @@ fn setup(
     commands.spawn(
         (
             PointLight {
-                intensity: 2999.0,
-                range: 99.0,
+                intensity: 3000.0,
+                range: 100.0,
                 radius: 2.0,
                 color: Color::srgb(1.0, 1.0, 0.0),
                 ..Default::default()
