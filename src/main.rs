@@ -1,9 +1,9 @@
 use bevy::prelude::*;
 
 mod setup;
-
+mod r#move;
 fn main() {
     App::new()
-        .add_plugins((DefaultPlugins, setup::SetupPlugin))
+        .add_plugins((DefaultPlugins, setup::SetupPlugin, r#move::MoveCubePlugin))
         .run();
 }
