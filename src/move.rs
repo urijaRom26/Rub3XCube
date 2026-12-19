@@ -1,7 +1,7 @@
 use bevy::{prelude::*};
 use crate::setup;
+use crate::variables;
 
-mod variables;
 
 pub struct MoveCubePlugin;
 
