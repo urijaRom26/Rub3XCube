@@ -1,4 +1,5 @@
 use bevy::{prelude::*};
+use crate::setup;
 
 mod variables;
 
@@ -13,12 +14,12 @@ impl Plugin for MoveCubePlugin {
 
 fn move_cube(
     keyboard_input: Res<ButtonInput<KeyCode>>,
-    mut query: Query<&mut Transform, With<Mesh3d>>,
+    mut query: Query<(&mut Transform, Entity),With<r#setup::CubeF>>,
 ) {
-    for mut transform in query.iter_mut() {
+    for (mut transform, entity) in query.iter_mut() {
         if keyboard_input.just_pressed(KeyCode::KeyR) {
             transform.rotate(Quat::from_rotation_y(variables::ROTATION_SPEED));
-            println!("Cube rotated by {} radians", variables::ROTATION_SPEED);
+            println!("Cube with entity ID: {:?} rotated by {} radians", entity, variables::ROTATION_SPEED);
         }
     }
 }

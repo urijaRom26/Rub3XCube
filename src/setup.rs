@@ -8,6 +8,10 @@ impl Plugin for SetupPlugin {
     }
 }
 
+
+#[derive(Component)]
+pub struct CubeF;
+
 fn setup(
     mut commands: Commands,
     mut asset: ResMut<Assets<Mesh>>,
@@ -38,7 +42,8 @@ fn setup(
         )
     );
     //Spawn a cube
-    commands.spawn((
+    let cube_entity = commands.spawn((
+        CubeF,
         Mesh3d(asset.add(Cuboid::default())),
         MeshMaterial3d(materials.add(StandardMaterial {
             base_color: Color::srgb(1.0, 0.0, 0.0),
@@ -46,6 +51,9 @@ fn setup(
         })),
         Transform::from_xyz(0.0, 0.0, 0.0),
     ));
+
+
+    println!("Cube spawned with entity ID: {:?}", cube_entity.id());
 
 }
 
