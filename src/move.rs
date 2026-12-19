@@ -14,11 +14,11 @@ impl Plugin for MoveCubePlugin {
 fn move_cube(
     keyboard_input: Res<ButtonInput<KeyCode>>,
     mut query: Query<&mut Transform, With<Mesh3d>>,
-    time: Res<Time>
 ) {
     for mut transform in query.iter_mut() {
-        if keyboard_input.pressed(KeyCode::KeyR) {
-            transform.rotate(Quat::from_rotation_y(time.delta_secs() * variables::ROTATION_SPEED));
+        if keyboard_input.just_pressed(KeyCode::KeyR) {
+            transform.rotate(Quat::from_rotation_y(variables::ROTATION_SPEED));
+            println!("Cube rotated by {} radians", variables::ROTATION_SPEED);
         }
     }
 }
