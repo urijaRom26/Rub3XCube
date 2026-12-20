@@ -41,7 +41,7 @@ fn setup(
             Transform::from_xyz(0.0, 0.0, 3.0)
         )
     );
-    for i in 0..variables::NUMBER_OF_CUBE_TO_SPAWN {
+    /*for i in 0..variables::NUMBER_OF_CUBE_TO_SPAWN {
         let x = (i % 3) as f32 * variables::CUBE_SIZE - variables::CUBE_SIZE;
         let y = ((i / 3) % 3) as f32 * variables::CUBE_SIZE - variables::CUBE_SIZE;
         let z = (i / 9) as f32 * variables::CUBE_SIZE - variables::CUBE_SIZE;
@@ -58,7 +58,7 @@ fn setup(
         ));
 
         println!("Cube spawned with entity ID: {:?}", cube_entity.id());
-    }
+    }*/
     /*//Spawn a cube
     let cube_entity = commands.spawn((
         CubeF,
